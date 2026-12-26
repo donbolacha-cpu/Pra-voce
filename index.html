@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pra você, Delfina</title>
+<meta name="claude:search" content="Página romântica para Delfina: tocar nas estrelas de um céu animado revela mensagens e desenha uma constelação em forma de coração, seguida de um convite para sair.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--luz:#fff;--rosa:#b18cff;--texto:#fff;--fundo:#050507;--alto:#0b1030;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0,var(--alto),var(--fundo) 70%) fixed var(--fundo);color:var(--texto);font-family:Sora,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+#fundo{position:fixed;inset:0;pointer-events:none}
+#fundo i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--texto);animation:piscar 3s ease-in-out infinite}
+main{position:relative;min-height:100%;box-sizing:border-box;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:1rem;padding:2rem 1.25rem}
+h1{margin:0;font-weight:600;font-size:clamp(2.2rem,11vw,3.8rem);animation:subir 1s cubic-bezier(.2,.8,.2,1) both}
+#ceu{position:relative;width:min(100%,24rem,56vh);aspect-ratio:1/.95}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+line{stroke:var(--luz);stroke-width:.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease}
+line.on{stroke-dashoffset:0}
+#cor{fill:var(--rosa);opacity:0;transition:opacity 1.4s}
+.fim #cor{opacity:.28}
+.fim svg{animation:bater 1.3s ease-in-out infinite}
+.estrela{position:absolute;translate:-50% -50%;width:3.5rem;height:3.5rem;border:0;padding:0;background:none;color:#9aa3d8;font-size:2.4rem;cursor:pointer;animation:flutuar 3s ease-in-out infinite;transition:color .4s,scale .2s}
+.estrela:active{scale:.85}
+.estrela.acesa{color:var(--luz);text-shadow:0 0 16px var(--luz);animation:acender .7s ease-out}
+.painel{width:min(100%,26rem);min-height:11rem}
+#msg{margin:0 0 1.2rem;font-size:1.25rem;line-height:1.5}
+.botoes{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;animation:subir .8s both}
+.botoes button{font:inherit;padding:.85rem 1.6rem;border-radius:3rem;border:2px solid var(--rosa);background:var(--rosa);color:var(--fundo);cursor:pointer}
+.botoes button+button{background:none;color:var(--texto)}
+button:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+.coracao{position:fixed;top:100%;color:var(--rosa);pointer-events:none}
+[hidden]{display:none!important}
+@keyframes piscar{50%{opacity:.15}}
+@keyframes flutuar{50%{transform:translateY(-6px)}}
+@keyframes acender{40%{transform:scale(1.8) rotate(72deg)}100%{transform:rotate(72deg)}}
+@keyframes subir{from{opacity:0;transform:translateY(18px)}}
+@keyframes bater{15%{transform:scale(1.04)}30%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body::before,body::after{content:"";position:fixed;width:75vmax;height:75vmax;border-radius:50%;filter:blur(80px);opacity:.4;pointer-events:none;animation:deriva 12s ease-in-out infinite alternate}
+body::before{background:#2f6bff;top:-35vmax;left:-30vmax}
+body::after{background:var(--rosa);bottom:-45vmax;right:-35vmax;animation-delay:-6s}
+@keyframes deriva{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+main{z-index:1}
+h1{font-weight:800;letter-spacing:-.04em;line-height:1.05}
+#ceu{filter:drop-shadow(0 0 10px #b18cff88)}
+line{stroke:var(--rosa);stroke-width:.8}
+.estrela{border-radius:50%;width:3rem;height:3rem;font-size:1.3rem;color:#ffffffaa;background:#ffffff14;border:1px solid #ffffff33;backdrop-filter:blur(8px)}
+.estrela.acesa{color:#fff;background:var(--rosa);border-color:transparent;box-shadow:0 0 24px var(--rosa);text-shadow:none}
+.painel{box-sizing:border-box;padding:1.5rem;border-radius:1.75rem;background:#ffffff12;border:1px solid #ffffff26;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#msg{font-weight:300;font-size:1.15rem}
+.botoes button{font-weight:600;color:#fff;border:1px solid transparent;background:linear-gradient(120deg,#b18cff,#2f6bff)}
+.botoes button+button{background:none;border-color:#ffffff55}
+#capa{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:1.5rem;background:#050507ee;transition:opacity .8s,visibility .8s}
+#capa.some{opacity:0;visibility:hidden}
+#capa p{margin:0;font-size:clamp(1.8rem,9vw,3rem);font-weight:800;letter-spacing:-.03em;animation:subir 1s both}
+#abrir{width:8rem;height:8rem;border-radius:50%;border:0;font-size:3.5rem;color:#fff;cursor:pointer;background:linear-gradient(135deg,#b18cff,#2f6bff);animation:pulso 1.8s infinite}
+@keyframes pulso{from{box-shadow:0 0 0 0 #b18cffaa}to{box-shadow:0 0 0 2.5rem #b18cff00}}
+#barra{height:4px;border-radius:4px;background:#ffffff22;margin-bottom:1.2rem;overflow:hidden}
+#barra b{display:block;height:100%;width:100%;background:linear-gradient(90deg,#b18cff,#2f6bff);transform-origin:left;transform:scaleX(0);transition:transform .6s}
+.faisca{position:fixed;z-index:4;width:6px;height:6px;border-radius:50%;background:#c9b0ff;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important;transition:none!important}}
+#msg{white-space:pre-line}
+#bilhete{display:flex;flex-direction:column;gap:.4rem;margin-top:1rem;padding:1.2rem;border-radius:1rem;border:2px dashed #ffffff77;text-align:left;animation:subir .8s both}
+#bilhete strong{font-size:1.15rem}
+#aviao{position:fixed;left:-4rem;top:35%;z-index:4;font-size:3rem;pointer-events:none}
+#controles{position:fixed;z-index:6;right:1rem;top:calc(env(safe-area-inset-top,0px) + .75rem);display:flex;gap:.5rem}
+#controles button{width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid #ffffff44;background:#ffffff14;color:#fff;font-size:1.3rem;cursor:pointer}
+#controles #som.mudo{opacity:.4;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div id="fundo" aria-hidden="true"></div>
+<div id="capa"><p>Delfina,<br>fiz uma coisa pra você</p><button id="abrir" aria-label="Abrir">♥</button></div>
+<div id="controles"><button id="som" aria-label="Ligar ou desligar música">♫</button><button id="reiniciar" aria-label="Reiniciar">↻</button></div>
+<main>
+<h1>Next stop:<br>Finland ✈</h1>
+<div id="ceu"><svg viewBox="0 0 100 95" aria-hidden="true"><path id="cor" d="M50 84L12 46L27 16L50 32L73 16L88 46Z"/></svg></div>
+<div class="painel">
+<div id="barra" aria-hidden="true"><b></b></div>
+<p id="msg" aria-live="polite">Toca nas estrelas, uma de cada vez.</p>
+<div id="bilhete" hidden><small>Cartão de embarque</small><strong>Delfina Elias dos Santos</strong><span>Destino: Helsinque (HEL) ✈</span><span>Sonho: comissária de bordo</span></div>
+<div class="botoes" id="botoes" hidden><button id="sim">Quero!</button><button id="depois">Vou pensar</button></div>
+</div>
+</main>
+<script>
+// ===== TROQUE OS TEXTOS AQUI (6 frases) =====
+const FRASES = [
+  "Hi, Delfina.\nOi, Delfina.",
+  "I don’t speak English, but I tried for you.\nEu não falo inglês, mas tentei por você.",
+  "I love your smile.\nEu amo o seu sorriso.",
+  "I hope you fly the world as a flight attendant.\nTomara que você voe o mundo como comissária.",
+  "And that you see the northern lights in Finland.\nE que veja a aurora boreal na Finlândia.",
+  "I really like you.\nEu gosto muito de você."
+];
+const CONVITE = "Would you like to get ice cream with me?\nQuer tomar um sorvete comigo?";
+const $ = id => document.getElementById(id);
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement("i");
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*3}s`;
+  $("fundo").appendChild(s);
+}
+const P = [[50,84],[12,46],[27,16],[50,32],[73,16],[88,46]];
+const svg = document.querySelector("svg");
+const linhas = P.map((a,i) => {
+  const b = P[(i+1)%6], l = document.createElementNS("http://www.w3.org/2000/svg","line");
+  [["x1",a[0]],["y1",a[1]],["x2",b[0]],["y2",b[1]],["pathLength",1]].forEach(([k,v]) => l.setAttribute(k,v));
+  svg.appendChild(l); return l;
+});
+const acesas = new Set();
+function escrever(t) {
+  $("msg").textContent = t;
+  $("msg").animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:600,easing:"ease-out"});
+}
+P.forEach(([x,y],i) => {
+  const b = document.createElement("button");
+  b.className = "estrela"; b.textContent = "✦";
+  b.setAttribute("aria-label","Acender estrela");
+  b.style.cssText = `left:${x}%;top:${y/.95}%;animation-delay:${-i*.5}s`;
+  b.onclick = () => {
+    if (acesas.has(i)) return;
+    acesas.add(i); b.classList.add("acesa");
+    linhas.forEach((l,j) => { if (acesas.has(j) && acesas.has((j+1)%6)) l.classList.add("on"); });
+    escrever(FRASES[acesas.size-1]);
+    if (acesas.size === 6) window.fimT = setTimeout(() => {
+      $("ceu").classList.add("fim"); escrever(CONVITE); $("botoes").hidden = false;
+    }, 2200);
+  };
+  $("ceu").appendChild(b);
+});
+function chuva() {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for (let i = 0; i < 35; i++) {
+    const h = document.createElement("span");
+    h.className = "coracao"; h.textContent = "♥";
+    h.style.cssText = `left:${Math.random()*95}%;font-size:${1+Math.random()*2}rem`;
+    document.body.appendChild(h);
+    h.animate([{transform:"none",opacity:1},{transform:`translate(${Math.random()*80-40}px,-110vh) rotate(${Math.random()*90-45}deg)`,opacity:0}],
+      {duration:2500+Math.random()*2000,delay:Math.random()*800,easing:"ease-out"}).onfinish = () => h.remove();
+  }
+}
+$("sim").onclick = () => { chuva(); $("bilhete").hidden = false;
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const a = document.createElement("div"); a.id = "aviao"; a.textContent = "✈";
+    document.body.appendChild(a);
+    a.animate([{transform:"none"},{transform:"translate(120vw,-30vh)"}],{duration:2800,easing:"ease-in-out",fill:"forwards"}).onfinish = () => a.remove();
+  }
+  escrever("Que bom! Me manda uma mensagem pra gente combinar."); $("botoes").hidden = true; };
+$("depois").onclick = () => { escrever("Tudo bem, sem pressa. Obrigado por ver até aqui."); $("botoes").hidden = true; };
+$("abrir").onclick = () => {
+  $("capa").classList.add("some");
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  document.querySelectorAll(".estrela").forEach((e,i) => e.animate([{opacity:0,scale:0},{opacity:1,scale:1}],{duration:600,delay:300+i*120,easing:"cubic-bezier(.2,1.6,.4,1)",fill:"backwards"}));
+};
+addEventListener("click", e => {
+  const b = e.target.closest(".estrela");
+  if (!b) return;
+  navigator.vibrate?.(25);
+  $("barra").firstChild.style.transform = `scaleX(${acesas.size/6})`;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const r = b.getBoundingClientRect();
+  for (let i = 0; i < 12; i++) {
+    const f = document.createElement("i"), a = i*Math.PI/6;
+    f.className = "faisca";
+    f.style.cssText = `left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;
+    document.body.appendChild(f);
+    f.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*60}px,${Math.sin(a)*60}px) scale(0)`,opacity:0}],{duration:700,easing:"ease-out"}).onfinish = () => f.remove();
+  }
+});
+// música original, estilo caixinha de música
+let audio, relogio, passo = 0;
+const NOTAS = [523,659,784,988,880,784,659,784, 440,523,659,880,784,659,587,659, 349,440,523,698,659,523,440,523, 392,494,587,784,740,587,494,587];
+function nota(f, dur, vol) {
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.type = "sine"; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + .02);
+  g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur);
+}
+function tocar() {
+  if (relogio) return;
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+  } catch (e) { return; }
+  relogio = setInterval(() => {
+    const i = passo++ % NOTAS.length;
+    nota(NOTAS[i], 1.2, .12);
+    if (i % 8 === 0) nota(NOTAS[i] / 2, 3, .08);
+  }, 380);
+  $("som").classList.remove("mudo");
+}
+function parar() { clearInterval(relogio); relogio = null; $("som").classList.add("mudo"); }
+$("som").classList.add("mudo");
+$("som").onclick = () => relogio ? parar() : tocar();
+$("abrir").addEventListener("click", tocar);
+$("reiniciar").onclick = () => {
+  clearTimeout(window.fimT);
+  acesas.clear(); passo = 0;
+  document.querySelectorAll(".estrela").forEach(e => e.classList.remove("acesa"));
+  linhas.forEach(l => l.classList.remove("on"));
+  $("ceu").classList.remove("fim");
+  $("barra").firstChild.style.transform = "scaleX(0)";
+  $("botoes").hidden = true; $("bilhete").hidden = true;
+  escrever("Toca nas estrelas, uma de cada vez.");
+  $("capa").classList.remove("some");
+  scrollTo(0, 0);
+};
+</script>
+</body>
+</html>
